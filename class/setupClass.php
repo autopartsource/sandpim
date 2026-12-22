@@ -454,7 +454,33 @@ class setup
         INDEX idx_assettagid (assettagid))";
         if($stmt=$db->conn->prepare($sql)){if(!$stmt->execute()){$returnvalue['log'][]='execute failed - receiverprofile_lifecycleststus ('.$db->conn->error.')';}}else{$returnvalue['log'][]='prepare failed - receiverprofile_lifecycleststus ('.$db->conn->error.')';}
         
-                
+        $sql="CREATE TABLE parttag (
+        id int UNSIGNED NOT NULL AUTO_INCREMENT,
+        tagtext varchar(255) NOT NULL,
+        PRIMARY KEY (id))";
+        if($stmt=$db->conn->prepare($sql)){if(!$stmt->execute()){$returnvalue['log'][]='execute failed - parttag ('.$db->conn->error.')';}}else{$returnvalue['log'][]='prepare failed - parttag ('.$db->conn->error.')';}
+        $sql="insert into parttag values(null,'EXTERNAL')"; $stmt=$db->conn->prepare($sql); $stmt->execute(); 
+        
+        $sql="CREATE TABLE part_parttag (
+        id int UNSIGNED NOT NULL AUTO_INCREMENT,
+        partnumber varchar(255) NOT NULL,
+        parttagid int UNSIGNED NOT NULL, 
+        PRIMARY KEY (id),
+        INDEX idx_partnumber (partnumber),
+        INDEX idx_parttagid (parttagid))";
+        if($stmt=$db->conn->prepare($sql)){if(!$stmt->execute()){$returnvalue['log'][]='execute failed - part_parttag ('.$db->conn->error.')';}}else{$returnvalue['log'][]='prepare failed - part_parttag ('.$db->conn->error.')';}
+        
+        $sql="CREATE TABLE receiverprofile_parttag (
+        id int UNSIGNED NOT NULL AUTO_INCREMENT,
+        receiverprofileid int UNSIGNED NOT NULL,
+        parttagid int UNSIGNED NOT NULL, 
+        PRIMARY KEY (id),
+        index idx_receiverprofileid(receiverprofileid),
+        INDEX idx_parttagid (parttagid))";
+        if($stmt=$db->conn->prepare($sql)){if(!$stmt->execute()){$returnvalue['log'][]='execute failed - receiverprofile_lifecycleststus ('.$db->conn->error.')';}}else{$returnvalue['log'][]='prepare failed - receiverprofile_lifecycleststus ('.$db->conn->error.')';}
+
+        
+        
         $sql="CREATE TABLE application_history (
         id int UNSIGNED NOT NULL AUTO_INCREMENT,
         applicationid int unsigned null,
